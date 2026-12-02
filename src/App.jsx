@@ -5,6 +5,7 @@ import Home from './components/Home.jsx'
 import Card from './components/Card.jsx'
 import Blog from './components/Blogs.jsx'
 import CardDetails from './components/Card_details'
+import Products from "./components/Products.jsx";
 
 
 const App = () => {
@@ -25,6 +26,11 @@ const App = () => {
                   <Blog />
                 </>
               }
+            />
+
+            <Route
+              path="/products"
+              element={<Products />}
             />
 
             <Route
