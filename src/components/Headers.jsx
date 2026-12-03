@@ -20,9 +20,9 @@ export default function Header() {
     setOpenModal(true);
   };
 
-  // Open Signin
-  const openSignin = () => {
-    setAuthMode("signin");
+  // Open Login
+  const openLogin = () => {
+    setAuthMode("Login");
     setOpenModal(true);
   };
 
@@ -111,10 +111,10 @@ export default function Header() {
 
                 <>
                   <button
-                    onClick={openSignin}
+                    onClick={openLogin}
                     className="border border-indigo-600 text-indigo-600 px-4 py-2 rounded-md hover:bg-indigo-50"
                   >
-                    Sign In
+                    Login
                   </button>
 
                   <button
@@ -135,7 +135,7 @@ export default function Header() {
 
       </header>
 
-      {/* Signup / Signin Popup */}
+      {/* Signup / Login Popup */}
       {openModal && (
         <Signup
           closemodal={closemodal}

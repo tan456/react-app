@@ -27,7 +27,7 @@ export default function Signup({
 
   };
 
-  // Handle Signup and Signin
+  // Handle Signup and Login
   const handleSubmit = (e) => {
 
     e.preventDefault();
@@ -81,7 +81,7 @@ export default function Signup({
 
     }
 
-    // SIGN IN
+    // Log IN
     else {
 
       const user = users.find(
@@ -182,13 +182,13 @@ export default function Signup({
             className="w-full bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700"
           >
 
-            {mode === "signup" ? "Sign Up" : "Sign In"}
+            {mode === "signup" ? "Sign Up" : "Login"}
 
           </button>
 
         </form>
 
-        {/* Switch Signup / Signin */}
+        {/* Switch Signup / Login */}
         <p className="text-center mt-5 text-sm text-gray-600">
 
           {mode === "signup"
@@ -198,7 +198,7 @@ export default function Signup({
           <button
             type="button"
             onClick={() => {
-              setMode(mode === "signup" ? "signin" : "signup");
+              setMode(mode === "signup" ? "Login" : "signup");
 
               setFormData({
                 name: "",
@@ -209,7 +209,7 @@ export default function Signup({
             className="text-indigo-600 font-semibold ml-1 hover:underline"
           >
 
-            {mode === "signup" ? "Sign In" : "Sign Up"}
+            {mode === "signup" ? "Login" : "Sign Up"}
 
           </button>
 
