@@ -3,10 +3,18 @@ import {cards} from "./Card.jsx";
 
 export default function CardDetails() {
 
-  const { id } = useParams();
+  // const { id } = useParams();
+
+  // const selectedCard = cards.find(
+  //   (elem) => 
+  //     elem.id === Number(id)
+  // );
+
+  const { heading } = useParams();
 
   const selectedCard = cards.find(
-    (elem) => elem.id === Number(id)
+    (elem) =>
+      elem.heading.replace(/\s+/g, "-") === heading
   );
 
   if (!selectedCard) {

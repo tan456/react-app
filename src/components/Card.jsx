@@ -3,17 +3,17 @@ import { Link } from "react-router-dom";
 export const cards = [
   {
     id: 1,
-    heading: "Card 1",
+    heading: "Our approach",
     description: "This is the first card."
   },
   {
     id: 2,
-    heading: "Card 2",
+    heading: "Built for risk and compliance",
     description: "This is the second card."
   },
   {
     id: 3,
-    heading: "Card 3",
+    heading: "Tailored, not templated",
     description: "This is the third card."
   }
 ];
@@ -28,11 +28,11 @@ export default function Card() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
-        {cards.map(function(elem) {
+        {cards.map(function(elem,idx) {
 
           return (
           <div
-            key={elem.id}
+            key={idx}
             className="bg-white shadow-lg rounded-lg p-6 border"
           >
             <h3 className="text-xl font-bold mb-2">
@@ -43,10 +43,14 @@ export default function Card() {
               {elem.description}
             </p>
 
-            <Link
+            {/* <Link
               to={`/card/${elem.id}`}
-              className="inline-block bg-blue-500 text-white px-4 py-2 rounded mt-4"
-            >
+              className="inline-block bg-blue-500 text-white px-4 py-2 rounded mt-4">
+              Read More
+            </Link> */}
+            <Link
+               to={`/card/${elem.heading.replace(/\s+/g, "-")}`}
+              className="inline-block bg-blue-500 text-white px-4 py-2 rounded mt-4">
               Read More
             </Link>
 

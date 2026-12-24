@@ -75,17 +75,13 @@ export default function Header() {
                 Home
               </Link>
 
-              <a href="#about" className="text-gray-700 font-medium">
-                About
-              </a>
-
               <Link to="/products" className="text-gray-700 font-medium">
                 Our Products
               </Link>
 
-              <a href="#contact" className="text-gray-700 font-medium">
-                Contact
-              </a>
+              <Link to="/cart" className="text-gray-700 font-medium">
+                Cart
+              </Link>
 
             </nav>
 

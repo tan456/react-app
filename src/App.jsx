@@ -6,7 +6,7 @@ import Card from './components/Card.jsx'
 import Blog from './components/Blogs.jsx'
 import CardDetails from './components/Card_details'
 import Products from "./components/Products.jsx";
-
+import Cart from "./components/Cart.jsx";
 
 const App = () => {
 
@@ -33,9 +33,18 @@ const App = () => {
               element={<Products />}
             />
 
-            <Route
+            {/* <Route
               path="/card/:id"
               element={<CardDetails />}
+            /> */}
+
+            <Route 
+              path="/card/:heading" 
+              element={<CardDetails />} />
+
+            <Route
+              path="/cart"
+              element={<Cart />}
             />
 
           </Routes>
