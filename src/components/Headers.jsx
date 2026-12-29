@@ -62,7 +62,7 @@ export default function Header() {
           <div className="flex justify-between items-center h-16">
 
             {/* Brand / Logo */}
-            <div className="flex-shrink-0">
+            <div className="shrink-0">
               <Link to="/" className="text-2xl font-bold text-indigo-600">
                 My App
               </Link>
@@ -81,6 +81,10 @@ export default function Header() {
 
               <Link to="/cart" className="text-gray-700 font-medium">
                 Cart
+              </Link>
+
+              <Link to="/About" className="text-gray-700 font-medium">
+                About Us
               </Link>
 
             </nav>

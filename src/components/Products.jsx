@@ -20,11 +20,12 @@ export default function Products() {
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            id: product.id,
-            title: product.title,
-            price: product.price,
-            image: product.image
-          })
+          id: product.id,
+          title: product.title,
+          price: product.price,
+          image: product.image,
+          quantity: 1
+        })
         });
 
         const data = await response.json();
@@ -46,9 +47,9 @@ return (
 
   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 
-    {products.map((product,idx) => (
+    {products.map((product) => (
       <div
-        key={idx}
+        key={product.id}
         className="bg-white rounded-xl p-5 flex flex-col"
       >
         {/* Product Image */}

@@ -1,11 +1,7 @@
 @import "tailwindcss";
 
-.home {
-  background-color: aquamarine;
-  color: hwb(0 0% 100%);
-  width: 100%;
-  text-align: center;
-  border: 2px solid #000;  
-  padding: 2rem;
-}
 
+
+.custom-scrollbar::-webkit-scrollbar {
+  display: none;
+}
