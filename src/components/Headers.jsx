@@ -83,6 +83,10 @@ export default function Header() {
                 About Us
               </Link>
 
+              <Link to="/Contact" className="text-gray-700 font-medium">
+                Contact Us
+              </Link>
+
             </nav>
 
             {/* Desktop Authentication */}
@@ -151,6 +155,10 @@ export default function Header() {
 
               <Link to="/About" onClick={() => setMenuOpen(false)}>
                 About Us
+              </Link>
+
+              <Link to="/Contact" onClick={() => setMenuOpen(false)}>
+                Contact Us
               </Link>
 
               <hr />

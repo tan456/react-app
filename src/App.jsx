@@ -1,13 +1,14 @@
 
 import { Routes, Route } from 'react-router-dom'
 import Header from './components/Headers.jsx'
-import Home from './components/Home.jsx'
-import Card from './components/Card.jsx'
-import Blog from './components/Blogs.jsx'
-import About from './components/Section/About.jsx'
-import CardDetails from './components/Card_details'
-import Products from "./components/Products.jsx";
-import Cart from "./components/Cart.jsx";
+import Home from './components/HomeSection/Home.jsx'
+import Blog from './components/HomeSection/Blogs.jsx'
+import Card from './components/HomeSection/CardSection/Card.jsx'
+import CardDetails from './components/HomeSection/CardSection/Card_details.jsx'
+import About from './components/AboutSection/About.jsx'
+import Contact from './components/ContactSection/Contact.jsx'
+import Products from "./components/ProductSection/Products.jsx";
+import Cart from "./components/ProductSection/Cart.jsx";
 
 const App = () => {
 
@@ -50,6 +51,10 @@ const App = () => {
             <Route
               path="/About"
               element={<About />} />
+
+            <Route
+              path="/Contact"
+              element={<Contact />} />
 
           </Routes>
           </div>

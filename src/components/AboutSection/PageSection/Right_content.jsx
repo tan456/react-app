@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { useState } from "react";
+import "./Right_content_css.css"
 
 const Right_content = () => {
 
@@ -38,7 +39,7 @@ const Right_content = () => {
                 </div>
             )}
 
-            <div className="w-full lg:flex-1 lg:min-w-0 h-[380px] sm:h-[460px] lg:h-[min(70vh,650px)] flex overflow-x-auto flex-nowrap gap-2 custom-scrollbar">
+            <div className="w-full lg:flex-1 lg:min-w-0 h-95 sm:h-115 lg:h-[min(70vh,650px)] flex overflow-x-auto flex-nowrap gap-2 custom-scrollbar">
 
                 {cards.map((card) => (
 

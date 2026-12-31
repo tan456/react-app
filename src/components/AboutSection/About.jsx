@@ -1,5 +1,5 @@
 import Navbar from './Navbar.jsx';
-import Page_content from './Page_content.jsx';
+import Page_content from './PageSection/Page_content.jsx';
 
 export default function About() {
     return (
