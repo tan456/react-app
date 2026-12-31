@@ -4,8 +4,8 @@ import Right_content from "./Right_content";
 
 const Page_content = () => {
     return (
-            <section className="">
-                <div className="pb-16 pt-6 px-16 h-[90vh] gap-10 flex items-center">
+            <section className="flex-1">
+                <div className="min-h-full py-6 px-4 sm:px-6 lg:px-16 gap-6 lg:gap-10 flex flex-col lg:flex-row items-stretch lg:items-center">
                     <Left_content/>
                     <Right_content/>
                 </div>

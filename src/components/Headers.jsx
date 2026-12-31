@@ -7,6 +7,7 @@ export default function Header() {
 
   const [openModal, setOpenModal] = useState(false);
   const [authMode, setAuthMode] = useState("signup");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const [currentUser, setCurrentUser] = useState(() => {
     return JSON.parse(localStorage.getItem("currentUser") || "null");
@@ -14,24 +15,20 @@ export default function Header() {
 
   const [toast, setToast] = useState(null);
 
-  // Open Signup
   const openSignup = () => {
     setAuthMode("signup");
     setOpenModal(true);
   };
 
-  // Open Login
   const openLogin = () => {
     setAuthMode("Login");
     setOpenModal(true);
   };
 
-  // Close popup
   const closemodal = () => {
     setOpenModal(false);
   };
 
-  // Show notification
   const showToast = (message, type) => {
     setToast({ message, type });
 
@@ -40,16 +37,15 @@ export default function Header() {
     }, 3000);
   };
 
-  // After successful login or signup
   const handleAuthSuccess = (user) => {
     setCurrentUser(user);
     closemodal();
   };
 
-  // Logout
   const handleLogout = () => {
     localStorage.removeItem("currentUser");
     setCurrentUser(null);
+    setMenuOpen(false);
     showToast("Logged out successfully!", "success");
   };
 
@@ -68,7 +64,7 @@ export default function Header() {
               </Link>
             </div>
 
-            {/* Navigation */}
+            {/* Desktop Navigation */}
             <nav className="hidden md:flex space-x-8">
 
               <Link to="/" className="text-gray-700 font-medium">
@@ -89,11 +85,10 @@ export default function Header() {
 
             </nav>
 
-            {/* Authentication Buttons */}
+            {/* Desktop Authentication */}
             <div className="hidden md:flex items-center gap-3">
 
               {currentUser ? (
-
                 <>
                   <span className="text-gray-700 font-medium">
                     Hello, {currentUser.name}
@@ -106,9 +101,7 @@ export default function Header() {
                     Logout
                   </button>
                 </>
-
               ) : (
-
                 <>
                   <button
                     onClick={openLogin}
@@ -124,12 +117,85 @@ export default function Header() {
                     Sign Up
                   </button>
                 </>
-
               )}
 
             </div>
 
+            {/* Mobile Menu Button */}
+            <button
+              className="md:hidden text-gray-700 text-2xl"
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle navigation menu"
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? "✕" : "☰"}
+            </button>
+
           </div>
+
+          {/* Mobile Navigation */}
+          {menuOpen && (
+            <div className="md:hidden border-t py-4 flex flex-col gap-4">
+
+              <Link to="/" onClick={() => setMenuOpen(false)}>
+                Home
+              </Link>
+
+              <Link to="/products" onClick={() => setMenuOpen(false)}>
+                Our Products
+              </Link>
+
+              <Link to="/cart" onClick={() => setMenuOpen(false)}>
+                Cart
+              </Link>
+
+              <Link to="/About" onClick={() => setMenuOpen(false)}>
+                About Us
+              </Link>
+
+              <hr />
+
+              {currentUser ? (
+                <>
+                  <span className="text-gray-700 font-medium">
+                    Hello, {currentUser.name}
+                  </span>
+
+                  <button
+                    onClick={handleLogout}
+                    className="bg-red-500 text-white px-4 py-2 rounded-md w-fit"
+                  >
+                    Logout
+                  </button>
+                </>
+              ) : (
+                <div className="flex gap-3">
+
+                  <button
+                    onClick={() => {
+                      setMenuOpen(false);
+                      openLogin();
+                    }}
+                    className="border border-indigo-600 text-indigo-600 px-4 py-2 rounded-md"
+                  >
+                    Login
+                  </button>
+
+                  <button
+                    onClick={() => {
+                      setMenuOpen(false);
+                      openSignup();
+                    }}
+                    className="bg-indigo-600 text-white px-4 py-2 rounded-md"
+                  >
+                    Sign Up
+                  </button>
+
+                </div>
+              )}
+
+            </div>
+          )}
 
         </div>
 

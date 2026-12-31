@@ -1,4 +1,4 @@
-
+import { useState } from "react";
 
 export default function Blog() {
 
@@ -65,6 +65,12 @@ export default function Blog() {
     }
   ];
 
+  const [search, setSearch] = useState("");
+
+  const filteredBlogs = blogs.filter((elem) =>
+    elem.heading.toLowerCase().includes(search.toLowerCase())
+  );
+
   return (
     <div className="container mx-auto p-6">
 
@@ -72,11 +78,18 @@ export default function Blog() {
         Dynamic Cards
       </h2>
 
+      <input
+        className="border w-100 rounded-3xl justify-center px-6 py-2 mr-0 my-4"
+        placeholder="Search..."
+        onChange={(e) => setSearch(e.target.value)}
+      />
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
 
-        {blogs.map(function(elem){
+        {filteredBlogs.map(function(elem) {
 
-            return (
+          return (
+              
           <div
             key={elem.id}
             className="bg-white shadow-lg rounded-lg p-6 border">
@@ -90,7 +103,9 @@ export default function Blog() {
               {elem.description}
             </p>
           </div>
-            )
+
+          )
+          
         })}
       </div>
     </div>

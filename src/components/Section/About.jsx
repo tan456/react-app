@@ -3,7 +3,7 @@ import Page_content from './Page_content.jsx';
 
 export default function About() {
     return (
-        <div className='h-screen w-full'>
+        <div className='min-h-screen w-full flex flex-col'>
             <Navbar/>
             <Page_content/>
         </div>
