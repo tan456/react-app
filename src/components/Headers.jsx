@@ -223,7 +223,7 @@ export default function Header() {
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`fixed top-20 right-5 z-[200] px-5 py-3 rounded-lg shadow-lg text-white ${
+          className={`fixed top-20 right-5 z-200 px-5 py-3 rounded-lg shadow-lg text-white ${
             toast.type === "success"
               ? "bg-green-600"
               : "bg-red-600"

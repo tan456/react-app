@@ -116,7 +116,7 @@ export default function Signup({
 
   return (
 
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-[100]">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-100">
 
       <div className="bg-white w-full max-w-md p-6 rounded-xl shadow-xl relative">
 
